@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://dauueebdqo1x1"]
+
+[ext_resource type="Script" uid="uid://huhtdhu2cvgp" path="res://Scripts/Menus/level_selector.gd" id="1_rk6sq"]
+[ext_resource type="PackedScene" uid="uid://b264iwgra82ht" path="res://Scenes/Fade Transition.tscn" id="2_2ni8t"]
+
+[node name="LevelSelector" type="Node2D"]
+script = ExtResource("1_rk6sq")
+
+[node name="Button_manager" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Level 1" type="Button" parent="Button_manager"]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 71.0
+offset_right = 216.0
+offset_bottom = 167.0
+text = "1
+"
+
+[node name="Fade_transition" parent="." instance=ExtResource("2_2ni8t")]
+visible = false
+
+[connection signal="pressed" from="Button_manager/Level 1" to="." method="_on_level_1_pressed"]

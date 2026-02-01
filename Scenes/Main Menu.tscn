@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://dqgi2ikfs1u4m"]
+[gd_scene load_steps=3 format=3 uid="uid://dqgi2ikfs1u4m"]
 
-[ext_resource type="Script" uid="uid://d3pqn4tt2tb3x" path="res://Scripts/main_menu.gd" id="1_totuj"]
+[ext_resource type="Script" uid="uid://d3pqn4tt2tb3x" path="res://Scripts/Menus/main_menu.gd" id="1_totuj"]
+[ext_resource type="PackedScene" uid="uid://b264iwgra82ht" path="res://Scenes/Fade Transition.tscn" id="2_hcxxy"]
 
 [node name="MainMenu" type="Node2D"]
 script = ExtResource("1_totuj")
@@ -35,6 +36,12 @@ offset_right = 766.0
 offset_bottom = 479.0
 text = "Quit"
 
+[node name="Fade_transition" parent="." instance=ExtResource("2_hcxxy")]
+visible = false
+
+[node name="fade_timer" type="Timer" parent="Fade_transition"]
+
 [connection signal="pressed" from="Button_manager/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Button_manager/Endless" to="." method="_on_endless_pressed"]
 [connection signal="pressed" from="Button_manager/Quit" to="." method="_on_quit_pressed"]
+[connection signal="timeout" from="Fade_transition/fade_timer" to="." method="_on_fade_timer_timeout"]
