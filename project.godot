@@ -10,7 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Storage Chaos"
+config/name="storage-chaos"
+run/main_scene="uid://dqgi2ikfs1u4m"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 
